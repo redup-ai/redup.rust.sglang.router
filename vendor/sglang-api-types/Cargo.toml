@@ -1,0 +1,31 @@
+[package]
+name = "sglang-api-types"
+description = "Protobuf messages, tonic gRPC client and server, and JSON serde for SGLang's sglang.api.v1 API"
+version = "0.1.1"
+edition = "2024"
+license = "Apache-2.0"
+repository = "https://github.com/sgl-project/sglang"
+homepage = "https://docs.sglang.io"
+readme = "README.md"
+keywords = ["sglang", "grpc", "protobuf", "llm", "inference"]
+categories = ["api-bindings"]
+# testdata/ is read by the packaged tests.
+include = ["src/**", "tests/**", "testdata/**", "README.md"]
+
+# No [package.metadata.sglang]: not a Python extension; wheel builds skip it.
+
+[lib]
+name = "sglang_api_types"
+crate-type = ["rlib"]
+
+[dependencies]
+bytes = "1"
+prost = "0.14"
+serde = { version = "1", features = ["derive"] }
+# preserve_order: raw_json passthrough (custom_params, internal_states, an
+# unknown finish reason) re-serializes through serde_json::Value, and the
+# contract is "verbatim": key order must not depend on what else links the
+# crate.
+serde_json = { version = "1", features = ["preserve_order"] }
+tonic = "0.14"
+tonic-prost = "0.14"

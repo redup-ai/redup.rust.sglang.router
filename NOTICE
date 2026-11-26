@@ -1,0 +1,16 @@
+This product includes software derived from sgl-router
+(https://github.com/sgl-project/sglang, directory `sgl-router/`),
+Copyright (c) the SGLang authors.
+
+The upstream project is licensed under the Apache License 2.0 (Apache-2.0).
+
+New and modified material in this repository is licensed under the MIT License;
+see LICENSE.
+
+Modifications in this fork (see also README):
+  - zstd request-body compression on the router->worker hop
+    (--compress-worker-bodies / --compression-min-bytes), off by default;
+  - vendored sglang-api-types / sglang-processor under vendor/ so the crate
+    builds standalone (no upstream rust/ workspace);
+  - removed PyPI packaging, benches, Grafana dashboard, EXAMPLES/BENCHMARKS,
+    and scripts/build.sh.

@@ -1,0 +1,10 @@
+.git/
+target/
+**/*.rs.bk
+.gitignore
+.git/
+# The rust:1.92-bookworm build base already carries the pinned toolchain;
+# excluding this file stops cargo/rustup from re-downloading it in the image.
+rust-toolchain.toml
+# Build output and local artifacts.
+build.log
