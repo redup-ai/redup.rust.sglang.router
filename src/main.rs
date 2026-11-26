@@ -1,6 +1,12 @@
 // SPDX-FileCopyrightText: Copyright (c) 2026 The SGLang Authors
 // SPDX-License-Identifier: Apache-2.0
 
+// mimalloc returns freed memory to the OS after large request peaks
+// (glibc keeps it cached, so container RSS plateaus at the peak and VPA
+// downscale cannot react). Defaults: purge after ~1s, decommit (MADV_DONTNEED).
+#[global_allocator]
+static GLOBAL: mimalloc::MiMalloc = mimalloc::MiMalloc;
+
 use anyhow::{ensure, Context, Result};
 use sgl_kv_indexer::{GrpcPrefixIndex, PrefixIndex, PrefixIndexConfig};
 use sgl_router::{

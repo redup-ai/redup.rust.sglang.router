@@ -4,7 +4,7 @@ members = [".", "sgl-kv-indexer"]
 
 [package]
 name = "sgl-router"
-version = "0.1.0"
+version = "0.1.1"
 edition = "2021"
 license = "Apache-2.0"
 description = "Slim KV-aware OpenAI-compatible router for SGLang workers"
@@ -32,6 +32,11 @@ dynamo-renderer = "=10.4.3"
 minijinja = "2.24"
 # SGLang chat rendering shared with the Rust server; DeepSeek-V4 renders through it.
 sglang-processor = { path = "vendor/sglang-processor", default-features = false, features = ["render", "openai"] }
+
+# mimalloc returns freed memory to the OS after large request peaks (glibc
+# keeps it cached, so container RSS plateaus at the peak and VPA downscale
+# cannot react). Defaults: purge after ~1s, decommit (MADV_DONTNEED).
+mimalloc = "0.1"
 
 # Async runtime + http
 tokio = { version = "1.42", features = ["full"] }
